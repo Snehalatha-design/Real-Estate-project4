@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Real Estate - Blog Article</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #12535F;
+      --accent: #9653DA;
+      --white: #FFFFFF;
+      --shadow-soft: 0 8px 24px rgba(18, 83, 95, 0.16);
+      --radius-card: 10px;
+      --section-gap: 50px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Calibri, serif;
+      font-size: 14px;
+      color: var(--primary);
+      background-color: var(--white);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    .container {
+      max-width: 1180px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: bold;
+      color: var(--primary);
+      transition: color 0.3s ease;
+    }
+
+    h1 {
+      font-size: 41px;
+    }
+
+    h2 {
+      font-size: 31px;
+    }
+
+    h3 {
+      font-size: 21px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 18px;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-up {
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    .navbar {
+      background-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(18, 83, 95, 0.2);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      overflow: hidden;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .navbar-nav {
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      color: var(--white);
+      text-transform: capitalize;
+      padding-bottom: 4px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    .navbar-actions,
+    .navbar-actions-mobile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .nav-icon-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--white);
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-icon-text i {
+      font-size: 14px;
+    }
+
+    .nav-icon-text:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-actions {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .navbar-actions {
+        display: flex !important;
+        margin-left: auto;
+      }
+
+      .navbar-actions-mobile {
+        display: none !important;
+      }
+    }
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 6px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .page-wrapper {
+      padding-top: 30px;
+      padding-bottom: 50px;
+    }
+
+    .main-card {
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 22px;
+      transition: background-color 0.3s ease;
+    }
+
+    .title-price-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-box {
+      text-align: left;
+    }
+
+    .price-main {
+      font-size: 31px;
+      color: var(--accent);
+    }
+
+    .price-sub {
+      font-size: 14px;
+      color: rgba(18, 83, 95, 0.8);
+    }
+
+    @media (min-width: 768px) {
+      .title-price-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .price-box {
+        text-align: right;
+      }
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .media-main-img {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .media-main-img img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .media-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .media-small-box {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      position: relative;
+      height: 124px;
+      cursor: pointer;
+    }
+
+    .media-small-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .small-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(18, 83, 95, 0.1),
+          rgba(18, 83, 95, 0.75));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .small-overlay span {
+      color: var(--white);
+    }
+
+    .map-label {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--white);
+    }
+
+    .map-label span {
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .media-side {
+        grid-template-rows: 124px 124px;
+      }
+    }
+
+    .section-block {
+      margin-top: var(--section-gap);
+    }
+
+    .section-block:first-of-type {
+      margin-top: var(--section-gap);
+    }
+
+    .details-table {
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(18, 83, 95, 0.18);
+      padding: 14px 16px;
+      background-color: var(--white);
+      transition: background-color 0.3s ease;
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(18, 83, 95, 0.12);
+    }
+
+    .details-row:last-child {
+      border-bottom: none;
+    }
+
+    .details-label span {
+      color: rgba(18, 83, 95, 0.9);
+    }
+
+    .details-value span {
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .details-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .nearby-block {
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(18, 83, 95, 0.12);
+      padding: 16px;
+      background-color: var(--white);
+      margin-bottom: 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .nearby-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .nearby-item span:last-child {
+      color: rgba(18, 83, 95, 0.8);
+    }
+
+    .plan-card {
+      border-radius: var(--radius-card);
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 18px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.3fr 1.1fr;
+      gap: 18px;
+    }
+
+    .plan-card h3 {
+      color: var(--white);
+    }
+
+    .plan-points li {
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .plan-img-box {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--white);
+      padding: 10px;
+    }
+
+    .plan-img-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .plan-card {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-img-box img {
+        height: 220px;
+      }
+    }
+
+    .snapshot-card {
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(18, 83, 95, 0.18);
+      background-color: var(--white);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.3s ease;
+    }
+
+    .snapshot-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(18, 83, 95, 0.3);
+    }
+
+    .snapshot-row:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-card {
+      background-color: var(--primary);
+      border-radius: var(--radius-card);
+      padding: 18px 18px 20px;
+      color: var(--white);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: var(--section-gap);
+      transition: background-color 0.3s ease;
+    }
+
+    .agent-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .agent-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      overflow: hidden;
+    }
+
+    .agent-avatar span {
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .sidebar-card input,
+    .sidebar-card textarea {
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .sidebar-card textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .sidebar-card input::placeholder,
+    .sidebar-card textarea::placeholder {
+      font-size: 13px;
+    }
+
+    .btn-send {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      margin-top: 6px;
+       background-color: var(--accent);
+      /* border: 2px solid var(--white); */
+      color: var(--white);
+    }
+
+    .btn-send:hover {
+      border-radius: 999px;
+      background-color: var(--white);
+      color: var(--primary);
+    }
+
+    .featured-box {
+      border-radius: var(--radius-card);
+      padding: 16px 14px;
+      background-color: var(--white);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: var(--section-gap);
+      transition: background-color 0.3s ease;
+    }
+
+    .featured-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .featured-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .featured-thumb {
+      width: 80px;
+      height: 60px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .featured-text span {
+      display: block;
+    }
+
+    .featured-title {
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    .featured-price {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .featured-location {
+      font-size: 13px;
+      color: rgba(18, 83, 95, 0.8);
+    }
+
+    .brand-card {
+      border-radius: var(--radius-card);
+      background-color: var(--white);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 16px;
+      margin-bottom: var(--section-gap);
+      transition: background-color 0.3s ease;
+    }
+
+    .brand-img-box {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .brand-img-box img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .brand-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--accent);
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    .brand-btn:hover {
+      border-radius: 999px;
+      background-color: var(--white);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .neighbour-card {
+      border-radius: var(--radius-card);
+      background-color: var(--white);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    .neighbour-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .neighbour-item span:last-child {
+      color: rgba(18, 83, 95, 0.8);
+    }
+
+    footer {
+      background-color: var(--primary);
+      color: var(--white);
+      transition: background-color 0.3s ease;
+    }
+
+    footer h4,
+    footer h5,
+    footer h6 {
+      color: var(--white);
+    }
+
+    .footer-top {
+      padding-top: var(--section-gap);
+      padding-bottom: var(--section-gap);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-text {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+
+    .subscribe-box {
+      display: flex;
+      background-color: var(--white);
+      border-radius: 7px;
+      padding: 5px 6px;
+      gap: 6px;
+    }
+
+    .subscribe-input {
+      border: none;
+      flex: 1;
+      font-size: 14px;
+      outline: none;
+      color: var(--primary);
+    }
+
+    .subscribe-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 0.4rem 0.9rem;
+      font-size: 14px;
+      background-color: var(--accent);
+      color: var(--white);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .subscribe-btn:hover {
+      background-color: var(--white);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .footer-bottom {
+      padding: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-bottom span {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social i {
+      font-size: 14px;
+      border-radius: 50px;
+      background-color: var(--white);
+      padding: 5px;
+      color: var(--primary);
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-social i:hover {
+      transform: translateY(-1px);
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+
+    html[data-theme="dark"] body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] h5,
+    html[data-theme="dark"] h6 {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] p,
+    html[data-theme="dark"] span,
+    html[data-theme="dark"] li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="dark"] .navbar {
+      background-color: #050816;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    html[data-theme="dark"] .navbar-nav .nav-link,
+    html[data-theme="dark"] .nav-icon-text,
+    html[data-theme="dark"] .theme-toggle-btn {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .main-card,
+    html[data-theme="dark"] .details-table,
+    html[data-theme="dark"] .nearby-block,
+    html[data-theme="dark"] .featured-box,
+    html[data-theme="dark"] .brand-card,
+    html[data-theme="dark"] .neighbour-card,
+    html[data-theme="dark"] .snapshot-card {
+      background-color: #050816;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    html[data-theme="dark"] .plan-card {
+      background-color: var(--primary);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+    html[data-theme="dark"] .map-label span {
+      color: var(--accent);
+    }
+
+    html[data-theme="dark"] .featured-location,
+    html[data-theme="dark"] .nearby-item span:last-child,
+    html[data-theme="dark"] .details-label span,
+    html[data-theme="dark"] .footer-text,
+    html[data-theme="dark"] .snapshot-row span:last-child {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="dark"] .sidebar-card {
+
+      background-color: #000000;
+    }
+
+    html[data-theme="dark"] .featured-price {
+      color: var(--accent);
+    }
+
+    html[data-theme="dark"] .rb {
+      color: var(--primary);
+    }
+
+    html[data-theme="dark"] footer {
+      background-color: #000000;
+    }
+
+    html[data-theme="dark"] .plan-card {
+      background-color: #000000;
+    }
+
+    html[data-theme="dark"] .subscribe-box {
+      background-color: #050816;
+    }
+
+    html[data-theme="dark"] .subscribe-input {
+      background-color: transparent;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .footer-social i {
+      background-color: #050816;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] body::before {
+      opacity: 0.03;
+    }
+      .bi-caret-down-fill::before {
+      content: "\f229";
+      margin-top: 7px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="logo-icon">
+          <img src="images/colored-logo[1].png" alt="Real Estate Logo">
+        </span>
+        <span>Real Estate</span>
+      </a>
+
+      <div class="d-flex align-items-center ms-auto d-lg-none">
+        <div class="navbar-actions-mobile">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <span>Login</span>
+          </span>
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        </div>
+
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+          <a class="nav-link" href="index.html">Home1</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Home2.html">Home2</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Service</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" href="servicedetails.html">Service Details</a>
+          </li>
+          <li class="nav-item">
+             <a class="nav-link" href="blog.html">Blog/Details</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="aboutus.html">About us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+   <li class="nav-item dropdown pricing-dropdown">
+            <a class="nav-link d-flex justify-content-between align-items-center" href="#" id="pricingDropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span>Pricing</span>
+              <i class="bi bi-caret-down-fill dropdown-arrow"></i>
+            </a>
+
+           <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pricing.html">Pricing Page</a></li>
+              <li><a class="dropdown-item" href="errorpage.html">Maintenance Page</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <a href="login.html"> <span>Login</span></a>
+          </span>
+         
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <section class="main-card animate-up">
+            <div class="title-price-row">
+              <div>
+                <h1>Amazing modern apartment</h1>
+                <p class="mt-1 mb-0">
+                  <span>43 W. Wellington Road Farlington, AL 36532</span>
+                </p>
+              </div>
+              <div class="price-box">
+                <p class="price-main mb-0">$120,000</p>
+                <p class="price-sub mb-0">$1200 / sq.ft</p>
+              </div>
+            </div>
+
+            <div class="media-grid">
+              <div class="media-main-img">
+                <img
+                  src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Apartment exterior building">
+              </div>
+              <div class="media-side">
+                <div class="media-small-box" data-bs-toggle="modal" data-bs-target="#photoModal">
+                  <img
+                    src="https://images.pexels.com/photos/373892/pexels-photo-373892.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Interior living room">
+                  <div class="small-overlay">
+                    <span>Show all 12 pictures</span>
+                  </div>
+                </div>
+
+                <a href="https://www.google.com/maps/place/43+W+Wellington+Rd,+Farlington,+AL+36532" target="_blank"
+                  rel="noopener noreferrer" style="text-decoration:none; color:inherit;">
+                  <div class="media-small-box">
+                    <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0197761409675!2d-122.419415!3d37.774929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064dfde3b13%3A0x8c98a9b4f8e6d8fa!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1690000000000"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    <div class="map-label">
+                      <span>Show on map</span>
+                    </div>
+                  </div>
+                </a>
+
+              </div>
+            </div>
+
+            <section class="section-block">
+              <h2>Description</h2>
+              <p class="mt-2 mb-2">
+                This bright modern apartment sits on a quiet residential road just minutes away from
+                everyday conveniences. Floor-to-ceiling windows draw natural light into the living
+                room and provide long views across the skyline. The open kitchen connects with the
+                dining area, making it easy to entertain guests or supervise homework while dinner
+                is cooking.
+              </p>
+              <p class="mb-2">
+                Finishes are kept neutral with warm flooring, white cabinets and subtle lighting so that
+                you can personalise the space with your own furniture and artwork. A compact balcony
+                extends the living area outdoors and offers the perfect corner for a morning coffee,
+                small herb garden or evening reading.
+              </p>
+              <p class="mb-0">
+                The building is professionally managed with secure access, high-speed elevators and
+                regular maintenance of common areas. Residents enjoy proximity to supermarkets, schools,
+                clinics and local parks, making the apartment an ideal choice for first-time buyers,
+                young professionals and investors seeking steady rental demand.
+              </p>
+            </section>
+
+            <section class="section-block">
+              <h2>Property details</h2>
+              <div class="details-table mt-2">
+                <div class="details-row">
+                  <div class="details-label"><span>Total area</span></div>
+                  <div class="details-value"><span>100 sq.ft</span></div>
+                  <div class="details-label"><span>Elevator</span></div>
+                  <div class="details-value"><span>2</span></div>
+                </div>
+                <div class="details-row">
+                  <div class="details-label"><span>Bedrooms</span></div>
+                  <div class="details-value"><span>3</span></div>
+                  <div class="details-label"><span>Parking</span></div>
+                  <div class="details-value"><span>2 slots</span></div>
+                </div>
+                <div class="details-row">
+                  <div class="details-label"><span>Bathrooms</span></div>
+                  <div class="details-value"><span>2</span></div>
+                  <div class="details-label"><span>Wi-Fi ready</span></div>
+                  <div class="details-value"><span>Yes</span></div>
+                </div>
+                <div class="details-row">
+                  <div class="details-label"><span>Balcony</span></div>
+                  <div class="details-value"><span>1</span></div>
+                  <div class="details-label"><span>Construction year</span></div>
+                  <div class="details-value"><span>2020</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <h2>What’s nearby</h2>
+
+              <div class="nearby-block mt-2">
+                <h3 class="mb-2">Education</h3>
+                <div class="nearby-item">
+                  <span>Allen Academy</span>
+                  <span>0.89 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>St. Joseph School</span>
+                  <span>0.92 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>George Washington School</span>
+                  <span>1.05 km</span>
+                </div>
+              </div>
+
+              <div class="nearby-block">
+                <h3 class="mb-2">Health &amp; medicine</h3>
+                <div class="nearby-item">
+                  <span>City Care Hospital</span>
+                  <span>0.60 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>Greenlife Clinic</span>
+                  <span>0.95 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>24x7 Pharmacy</span>
+                  <span>1.10 km</span>
+                </div>
+              </div>
+
+              <div class="nearby-block">
+                <h3 class="mb-2">Food</h3>
+                <div class="nearby-item">
+                  <span>Lakeside Café</span>
+                  <span>0.70 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>Farlington Mall Food Court</span>
+                  <span>1.20 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>Sunrise Bakery</span>
+                  <span>1.40 km</span>
+                </div>
+              </div>
+
+              <div class="nearby-block mb-0">
+                <h3 class="mb-2">Culture</h3>
+                <div class="nearby-item">
+                  <span>Community Arts Center</span>
+                  <span>1.80 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>Riverside Park</span>
+                  <span>2.10 km</span>
+                </div>
+                <div class="nearby-item">
+                  <span>City Museum</span>
+                  <span>2.40 km</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <h2>Apartment plan</h2>
+              <div class="plan-card mt-2">
+                <div>
+                  <h3 class="mb-2">Smart layout for everyday living</h3>
+                  <p class="mb-2">
+                    <span>
+                      The floor plan separates private spaces from the main living area, giving each
+                      family member enough room while still keeping the home connected.
+                    </span>
+                  </p>
+                  <ul class="plan-points">
+                    <li><span>Open concept living, dining and kitchen zone with balcony access.</span></li>
+                    <li><span>Master bedroom with wardrobe wall and attached bathroom.</span></li>
+                    <li><span>Two secondary bedrooms suitable for children, guests or a study.</span></li>
+                    <li><span>Utility niche for laundry and additional storage.</span></li>
+                  </ul>
+                </div>
+                <div class="plan-img-box">
+                  <img
+                    src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Blueprint style apartment plan">
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+
+        <div class="col-lg-4">
+          <section class="sidebar-card animate-up">
+            <div class="agent-header">
+              <div class="agent-avatar">
+                <span class="rb">RB</span>
+              </div>
+              <div>
+                <h3 class="mb-0" style="color: var(--white);">Rick Brown</h3>
+                <p class="mb-0"><span>Senior real-estate advisor</span></p>
+              </div>
+            </div>
+            <p class="mb-2">
+              <span>
+                Share your questions about this apartment, schedule a visit or ask for similar homes in
+                the same neighbourhood.
+              </span>
+            </p>
+            <form class="agent-form">
+              <div class="mb-2">
+                <input type="text" class="form-control" name="name" placeholder="Your name" required>
+              </div>
+              <div class="mb-2">
+                <input type="email" class="form-control" name="email" placeholder="Your email" required>
+              </div>
+              <div class="mb-2">
+                <input type="tel" class="form-control" name="phone" placeholder="Your phone" inputmode="numeric"
+                  pattern="[0-9]*" maxlength="15" required>
+              </div>
+              <div class="mb-2">
+                <textarea class="form-control" name="message" placeholder="Your message" required></textarea>
+              </div>
+              <button type="button" class="btn-send">
+                <span class="rb">Send message</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="featured-box">
+            <h3 class="mb-3">Featured listings</h3>
+
+            <div class="featured-item">
+              <div class="featured-thumb">
+                <img
+                  src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Division Road house thumbnail">
+              </div>
+              <div class="featured-text">
+                <span class="featured-title">Division Road house</span>
+                <span class="featured-price">$230,000</span>
+                <span class="featured-location">Fordsview, New York</span>
+              </div>
+            </div>
+
+            <div class="featured-item">
+              <div class="featured-thumb">
+                <img
+                  src="https://images.pexels.com/photos/261187/pexels-photo-261187.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="North Road house thumbnail">
+              </div>
+              <div class="featured-text">
+                <span class="featured-title">North Road house</span>
+                <span class="featured-price">$220,000</span>
+                <span class="featured-location">Fordsview, New Jersey</span>
+              </div>
+            </div>
+
+            <div class="featured-item">
+              <div class="featured-thumb">
+                <img
+                  src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Scotch Plains villa thumbnail">
+              </div>
+              <div class="featured-text">
+                <span class="featured-title">Scotch Plains villa</span>
+                <span class="featured-price">$260,000</span>
+                <span class="featured-location">Scotch Plains, New Jersey</span>
+              </div>
+            </div>
+
+            <div class="featured-item">
+              <div class="featured-thumb">
+                <img
+                  src="https://images.pexels.com/photos/221540/pexels-photo-221540.jpeg?auto=compress&cs=tinysrgb&w=400"
+                  alt="Lees Creek house thumbnail">
+              </div>
+              <div class="featured-text">
+                <span class="featured-title">Lees Creek house</span>
+                <span class="featured-price">$180,000</span>
+                <span class="featured-location">Dayton, Ohio</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="brand-card">
+            <div class="brand-img-box">
+              <img
+                src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Branded community homes">
+            </div>
+            <h3 class="mb-1">Branded community homes</h3>
+            <p class="mb-2">
+              <span>
+                Explore branded residences with clubhouse facilities, landscaped gardens and
+                professional maintenance across the city.
+              </span>
+            </p>
+            <button type="button" class="brand-btn">
+              <span>View more homes</span>
+            </button>
+          </section>
+
+          <section class="neighbour-card">
+            <h3 class="mb-2">Neighbourhood projects</h3>
+            <p class="mb-2">
+              <span>Homes within a short drive that offer similar layouts and price bands.</span>
+            </p>
+            <div class="neighbour-item">
+              <span>Lakeview Towers</span>
+              <span>2 BHK · from $200k</span>
+            </div>
+            <div class="neighbour-item">
+              <span>City Square Residences</span>
+              <span>3 BHK · from $260k</span>
+            </div>
+            <div class="neighbour-item">
+              <span>Riverside Heights</span>
+              <span>Studio · from $150k</span>
+            </div>
+          </section>
+
+          <section class="neighbour-card mt-4">
+            <h3 class="mb-2">Buying insights</h3>
+            <p class="mb-1">
+              <span>Average price for similar apartments in this micro-market has grown steadily over the past three
+                years.</span>
+            </p>
+            <p class="mb-1">
+              <span>Most buyers prefer 2–3 bedroom layouts with one dedicated work-from-home corner.</span>
+            </p>
+            <p class="mb-0">
+              <span>Rental demand is supported by nearby business parks, schools and healthcare facilities.</span>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="photoModalLabel">All apartment photos</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="photoCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img
+                  src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Apartment exterior view 1">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Apartment exterior view 2">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/373892/pexels-photo-373892.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Living room interior 1">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1454806/pexels-photo-1454806.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Living room interior 2">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Kitchen space">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1454804/pexels-photo-1454804.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Dining area">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Bedroom view 1">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Bedroom view 2">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Bathroom design">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/439227/pexels-photo-439227.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Balcony and view">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Community open spaces">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://images.pexels.com/photos/208702/pexels-photo-208702.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  class="d-block w-100" alt="Neighbourhood street view">
+              </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Opening hours</h4>
+            <p class="footer-text">Mon – Fri: 08:00AM – 08:00PM</p>
+            <p class="footer-text">Sat – Sun: 09:00AM – 06:00PM</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h5 class="mb-2">Find us</h5>
+            <p class="footer-text">881 Tanglewood Ave,</p>
+            <p class="footer-text">Cambridge, MA 02139</p>
+            <p class="footer-text">+1 (617) 234-8072</p>
+            <p class="footer-text">sales@realestate.com</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h6 class="mb-2">Property types</h6>
+            <p class="footer-text">Apartments</p>
+            <p class="footer-text">Independent houses</p>
+            <p class="footer-text">Luxury villas</p>
+            <p class="footer-text">Commercial spaces</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Newsletter</h4>
+            <p class="footer-text mb-2">
+              Get new launches, price trends and expert real-estate updates.
+            </p>
+            <div class="subscribe-box">
+              <input type="email" class="subscribe-input" placeholder="Your email">
+              <button class="subscribe-btn">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© Real Estate 2025. All rights reserved.</span>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
+      const toggleIcons = document.querySelectorAll('.theme-toggle-icon');
+
+      function updateIcons(theme) {
+        toggleIcons.forEach(icon => {
+          if (theme === 'dark') {
+            icon.classList.remove('bi-moon');
+            icon.classList.add('bi-sun');
+          } else {
+            icon.classList.remove('bi-sun');
+            icon.classList.add('bi-moon');
+          }
+        });
+      }
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        updateIcons(theme);
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      toggleButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      });
+    })();
+
+    (function () {
+      const form = document.querySelector('.agent-form');
+      if (!form) return;
+
+      const phoneInput = form.querySelector('input[name="phone"]');
+      const sendBtn = form.querySelector('.btn-send');
+
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function () {
+          this.value = this.value.replace(/\D/g, '');
+        });
+      }
+
+      if (sendBtn) {
+        sendBtn.addEventListener('click', function () {
+          const nameVal = form.querySelector('input[name="name"]').value.trim();
+          const emailVal = form.querySelector('input[name="email"]').value.trim();
+          const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+          const msgVal = form.querySelector('textarea[name="message"]').value.trim();
+
+          if (!nameVal || !emailVal || !phoneVal || !msgVal) {
+            alert('Please fill in all the fields before sending your message.');
+            return;
+          }
+
+          alert('Thank you! Your message has been sent to our real-estate advisor.');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Real Estate - Layout Shell</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #12535F;
+      --accent: #9653DA;
+      --white: #FFFFFF;
+      --shadow-soft: 0 8px 24px rgba(18, 83, 95, 0.12);
+      --radius-card: 10px;
+      --section-gap: 50px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Calibri, serif;
+      color: var(--primary);
+      background-color: var(--white);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Transparent logo background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: bold;
+      color: var(--primary);
+      transition: color 0.3s ease;
+    }
+
+    h1 {
+      font-size: 41px;
+    }
+
+    h2 {
+      font-size: 31px;
+    }
+
+    h3 {
+      font-size: 21px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 18px;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    /* Equal section gaps */
+    .section-spacing {
+      padding-top: var(--section-gap);
+      padding-bottom: var(--section-gap);
+    }
+
+    /* ==========================
+       NAVBAR
+       ========================== */
+    .navbar {
+      background-color: var(--primary);
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .navbar.sticky-top {
+      box-shadow: 0 2px 8px rgba(18, 83, 95, 0.18);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      overflow: hidden;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .navbar-nav {
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    .navbar-nav .nav-item {
+      padding: 0 4px;
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      color: var(--white);
+      text-transform: capitalize;
+      padding-bottom: 4px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    .navbar-actions,
+    .navbar-actions-mobile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .nav-icon-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--white);
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.25s ease;
+      font-size: 14px;
+    }
+
+    .nav-icon-text:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* ==========================
+       FOOTER
+       ========================== */
+    footer {
+      background-color: var(--primary);
+      color: var(--white);
+      transition: background-color 0.3s ease;
+    }
+
+    footer h4,
+    footer h5,
+    footer h6 {
+      color: var(--white);
+    }
+
+    .footer-top {
+      padding-top: var(--section-gap);
+      padding-bottom: var(--section-gap);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-text {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+
+    .subscribe-box {
+      display: flex;
+      background-color: var(--white);
+      border-radius: 7px;
+      padding: 5px 6px;
+      gap: 6px;
+    }
+
+    .subscribe-input {
+      border: none;
+      flex: 1;
+      font-size: 14px;
+      outline: none;
+      color: var(--primary);
+    }
+
+   .subscribe-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 0.4rem 0.9rem;
+      font-size: 14px;
+      background-color: var(--accent);
+      color: var(--white);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .subscribe-btn:hover {
+      background-color: var(--white);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .footer-bottom {
+      padding: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-bottom span {
+      text-align: center;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social i {
+      font-size: 14px;
+      border-radius: 50px;
+      background-color: var(--white);
+      padding: 5px;
+      color: var(--primary);
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-social i:hover {
+      transform: translateY(-1px);
+      color: var(--accent);
+    }
+
+    /* ==========================
+       SECTION HEADING STYLE
+       ========================== */
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading span {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      margin-top: 6px;
+      margin-bottom: 0;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    .section-heading h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 60px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* ==========================
+       HERO / ABOUT INTRO
+       ========================== */
+    .about-hero {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .about-hero h1,
+    .about-hero h2,
+    .about-hero h3,
+    .about-hero h4,
+    .about-hero h5,
+    .about-hero h6,
+    .about-hero p,
+    .about-hero span {
+      color: var(--white);
+    }
+
+    .about-hero h1 {
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .about-hero h1::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 80px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .about-hero-sub {
+      max-width: 520px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-badge {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge i {
+      font-size: 14px;
+    }
+
+    .about-hero-right-card {
+      border-radius: 18px;
+      background-color: var(--white);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-hero-right-card h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .about-hero-right-card p span {
+      color: var(--primary);
+    }
+
+    /* WHO WE ARE */
+    .about-two-column-text {
+      column-gap: 32px;
+    }
+
+    @media (max-width: 991.98px) {
+      .about-two-column-text {
+        column-count: 1;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .about-two-column-text {
+        column-count: 2;
+      }
+    }
+
+    /* METRICS / NUMBERS */
+    .metrics-row {
+      margin-top: 18px;
+    }
+
+    .metric-card {
+      border-radius: 18px;
+      padding: 18px 16px;
+      border: 1px solid rgba(18, 83, 95, 0.18);
+      background-color: var(--white);
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+    }
+
+    .metric-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .metric-note {
+      opacity: 0.9;
+    }
+
+    /* HOW WE WORK – PILL CARDS */
+    .work-card {
+      border-radius: 18px;
+      padding: 18px 16px;
+      border: 1px solid rgba(18, 83, 95, 0.18);
+      background-color: var(--white);
+      height: 100%;
+    }
+
+    .work-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background-color: rgba(18, 83, 95, 0.08);
+      margin-bottom: 8px;
+    }
+
+    .work-icon-pill i {
+      font-size: 14px;
+      margin-right: 4px;
+    }
+
+    /* LEADERSHIP SNAPSHOT */
+    .leader-card {
+      border-radius: 18px;
+      padding: 18px 16px;
+      border: 1px solid rgba(18, 83, 95, 0.18);
+      background-color: var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .leader-role {
+      opacity: 0.9;
+    }
+
+    .leader-tagline {
+      margin-top: 6px;
+    }
+
+    /* TIMELINE (HISTORY) */
+    .timeline {
+      border-left: 2px solid rgba(18, 83, 95, 0.35);
+      padding-left: 16px;
+      margin-top: 10px;
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .timeline-year {
+      font-weight: 700;
+    }
+
+    /* ==========================
+       RESPONSIVE NAV & FOOTER
+       ========================== */
+    @media (max-width: 991.98px) {
+      .navbar-nav {
+        text-align: center;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .navbar-actions {
+        display: none !important;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .navbar-actions {
+        display: flex !important;
+        margin-left: auto;
+      }
+
+      .navbar-actions-mobile {
+        display: none !important;
+      }
+    }
+
+    /* ==========================
+       SIMPLE ANIMATION (USED FEW TIMES)
+       ========================== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-up-once {
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+   /* ==========================
+   TRUE BLACK DARK MODE
+   ========================== */
+html[data-theme="dark"] body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Headings */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: #ffffff;
+}
+
+/* Text */
+html[data-theme="dark"] p,
+html[data-theme="dark"] span,
+html[data-theme="dark"] li {
+  color: #e0e0e0;
+}
+
+/* Navbar */
+html[data-theme="dark"] .navbar {
+  background-color: #000000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+html[data-theme="dark"] .navbar-nav .nav-link {
+  color: #ffffff;
+}
+
+/* Hero Section */
+html[data-theme="dark"] .about-hero {
+  background-color: #000000;
+}
+
+/* Cards & content blocks */
+html[data-theme="dark"] 
+.about-hero-right-card,
+html[data-theme="dark"] 
+.metric-card,
+html[data-theme="dark"] 
+.work-card,
+html[data-theme="dark"] 
+.leader-card,
+html[data-theme="dark"] 
+.timeline {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #222222;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.9);
+}
+
+/* Section headings underline */
+html[data-theme="dark"] 
+.section-heading h2::after {
+  background-color: var(--accent);
+}
+
+/* Footer */
+html[data-theme="dark"] footer {
+  background-color: #000000;
+}
+
+html[data-theme="dark"] .footer-text {
+  color: #e0e0e0;
+}
+
+/* Newsletter box */
+html[data-theme="dark"] .subscribe-box {
+  background-color: #111111;
+}
+
+html[data-theme="dark"] .subscribe-input {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* Social icons */
+html[data-theme="dark"] .footer-social i {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* Theme toggle button */
+html[data-theme="dark"] .theme-toggle-btn {
+  color: #ffffff;
+}
+
+/* Background watermark logo */
+html[data-theme="dark"] body::before {
+  opacity: 0.03;
+}
+  .bi-caret-down-fill::before {
+      content: "\f229";
+      margin-top: 7px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================
+       NAVBAR (STICKY)
+       ========================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="logo-icon">
+          <img src="images/colored-logo[1].png" alt="Real Estate Logo">
+        </span>
+        <span>Real Estate</span>
+      </a>
+
+      <div class="d-flex align-items-center ms-auto d-lg-none">
+        <div class="navbar-actions-mobile d-flex">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <a href="login.html"><span>Login</span></a>
+          </span>
+        </div>
+         <!-- mobile theme toggle button (uses class, not id) -->
+         <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+           <a class="nav-link" href="index.html">Home1</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="Home2.html">Home2</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Service</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="servicedetails.html">Service Details</a>
+          </li>
+          <li class="nav-item">
+             <a class="nav-link" href="blog.html">Blog/Details</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="aboutus.html">About us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+              <li class="nav-item dropdown pricing-dropdown">
+            <a class="nav-link d-flex justify-content-between align-items-center" href="#" id="pricingDropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span>Pricing</span>
+              <i class="bi bi-caret-down-fill dropdown-arrow"></i>
+            </a>
+
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pricing.html">Pricing Page</a></li>
+              <li><a class="dropdown-item" href="errorpage.html">Maintenance Page</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <a href="login.html"><span>Login</span></a>
+          </span>
+
+          <!-- desktop theme toggle button (uses class, not id) -->
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO / ABOUT INTRO -->
+    <section class="about-hero section-spacing">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-7">
+            <h1 class="mb-2 animate-up-once">About Real Estate</h1>
+            <p class="about-hero-sub mb-2">
+              <span>
+                Real Estate is a full-stack residential advisory that blends local market expertise
+                with data-led decision making. We help families and investors choose homes and assets
+                that stay relevant for the next decade, not just the next cycle.
+              </span>
+            </p>
+            <div class="hero-badges">
+              <div class="hero-badge">
+                <i class="bi bi-geo-alt"></i>
+                <span>Serving metro and emerging micro-markets</span>
+              </div>
+              <div class="hero-badge">
+                <i class="bi bi-people"></i>
+                <span>Advisors with on-ground experience</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="about-hero-right-card">
+              <h3>Built around your long-term plans</h3>
+              <p class="mb-2">
+                <span>
+                  Whether you are upgrading your first home, planning for retirement or creating a
+                  diversified property portfolio, our advisors keep conversations anchored to your
+                  financial realities and lifestyle needs.
+                </span>
+              </p>
+              <p class="mb-0">
+                <span>
+                  From discovery calls to post-possession support, we bring structure, clarity and
+                  documentation to every step so you never feel rushed into a decision.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-heading">
+          <!-- <span>Who we are</span> -->
+          <h2>Independent residential advisors</h2>
+        </div>
+        <div class="about-two-column-text">
+          <p class="mb-2">
+            <span>
+              Real Estate began as a small advisory that helped first-time buyers decode brochures,
+              builder jargon and complex payment schedules. Over time, we expanded into a dedicated
+              team of analysts, on-ground scouts and relationship managers focused on residential assets.
+            </span>
+          </p>
+          <p class="mb-2">
+            <span>
+              Our work is guided by a simple principle: every home purchase should be both an emotional fit
+              and a financially sound decision. We combine project visits, neighbourhood walks and developer
+              interactions with transaction data and price benchmarks to give you a complete picture.
+            </span>
+          </p>
+          <p class="mb-0">
+            <span>
+              From compact city apartments to larger peripheral villas, we prioritize clarity over pushy
+              sales. If the numbers, location or timelines do not work for you, we are comfortable telling you
+              to walk away and wait for a better fit.
+            </span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS / METRICS -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-heading text-center">
+          <!-- <span>At a glance</span> -->
+          <h2>Real Estate in numbers</h2>
+        </div>
+        <div class="row g-3 metrics-row">
+          <div class="col-12 col-md-4">
+            <div class="metric-card">
+              <h3 class="metric-title">Homes advised</h3>
+              <span class="metric-value">4,800+</span>
+              <p class="metric-note mb-0">
+                <span>
+                  Residential transactions where our team has provided structured guidance on selection,
+                  negotiation and documentation.
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="metric-card">
+              <h3 class="metric-title">Buyer satisfaction</h3>
+              <span class="metric-value">4.8 / 5</span>
+              <p class="metric-note mb-0">
+                <span>
+                  Average post-possession rating shared by clients across consultations, visits and
+                  documentation support experiences.
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="metric-card">
+              <h3 class="metric-title">Markets covered</h3>
+              <span class="metric-value">8+ cities</span>
+              <p class="metric-note mb-0">
+                <span>
+                  Focused presence in metro and growth corridors with an emphasis on liveability,
+                  connectivity and long-term infrastructure plans.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-heading">
+          <!-- <span>How we work</span> -->
+          <h2>Clear documented process for every client</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="work-card">
+              <div class="work-icon-pill">
+                <i class="bi bi-clipboard-check"></i>
+                <span>Structured discovery</span>
+              </div>
+              <h3 class="mb-1">Understanding your brief</h3>
+              <p class="mb-0">
+                <span>
+                  Each engagement begins with a detailed conversation covering your family structure,
+                  work locations, commute patterns and budget so we can filter aggressively from day one.
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="work-card">
+              <div class="work-icon-pill">
+                <i class="bi bi-search"></i>
+                <span>On-ground research</span>
+              </div>
+              <h3 class="mb-1">Shortlisting with context</h3>
+              <p class="mb-0">
+                <span>
+                  We combine listing data with on-site checks to validate claims around views, access roads,
+                  social infrastructure and building maintenance quality before you visit.
+                </span>
+              </p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="work-card">
+              <div class="work-icon-pill">
+                <i class="bi bi-hand-thumbs-up"></i>
+                <span>Decision support</span>
+              </div>
+              <h3 class="mb-1">Transparent recommendations</h3>
+              <p class="mb-0">
+                <span>
+                  Instead of pushing one project, we share side-by-side comparisons with pros, trade-offs
+                  and risk notes so you can choose with confidence and clarity.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY / TIMELINE -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-heading">
+          <!-- <span>Our journey</span> -->
+          <h2>How Real Estate evolved</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <p class="mb-2">
+              <span>
+                Real Estate did not start as a large brokerage. It began as a small advisory desk that simply
+                helped friends and colleagues make sense of brochures and payment schedules. As more referrals
+                came in, we realized there was a gap between what buyers were promised and what they actually
+                experienced on possession.
+              </span>
+            </p>
+            <p class="mb-0">
+              <span>
+                Today, we continue to operate with the same mindset: ask tough questions, insist on clarity
+                and encourage clients to delay decisions that do not feel right. Growth has allowed us to add
+                more analysts and on-ground scouts—but not more pressure or sales targets.
+              </span>
+            </p>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="timeline">
+              <div class="timeline-item">
+                <h4 class="timeline-year">2016</h4>
+                <p class="mb-0">
+                  <span>Started as a small advisory helping friends evaluate first homes in one city.</span>
+                </p>
+              </div>
+              <div class="timeline-item">
+                <h4 class="timeline-year">2018</h4>
+                <p class="mb-0">
+                  <span>Introduced structured discovery calls and standardized project evaluation checklists.</span>
+                </p>
+              </div>
+              <div class="timeline-item">
+                <h4 class="timeline-year">2021</h4>
+                <p class="mb-0">
+                  <span>Expanded into multi-city coverage with dedicated analysts and on-ground scouts.</span>
+                </p>
+              </div>
+              <div class="timeline-item">
+                <h4 class="timeline-year">Today</h4>
+                <p class="mb-0">
+                  <span>Supporting families, NRIs and investors with end-to-end advisory and portfolio reviews.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP SNAPSHOT -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="section-heading text-center">
+          <!-- <span>Leadership</span> -->
+          <h2>The people behind Real Estate</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="leader-card">
+              <div>
+                <h3 class="mb-1">Maya Srinivasan</h3>
+                <h4 class="leader-role mb-1">Head of Advisory</h4>
+                <p class="leader-tagline mb-2">
+                  <span>
+                    Leads the advisory team with a focus on structured discovery, ethical recommendations
+                    and clear documentation for every client.
+                  </span>
+                </p>
+              </div>
+              <p class="mb-0">
+                <span>
+                  With over a decade in residential markets, Maya is known for breaking down complex
+                  deals into simple, easy-to-compare options.
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="leader-card">
+              <div>
+                <h3 class="mb-1">Arjun Mehta</h3>
+                <h5 class="leader-role mb-1">Director, Market Research</h5>
+                <p class="leader-tagline mb-2">
+                  <span>
+                    Oversees city-level research, price tracking, rental yield benchmarks and
+                    micro-market scoring models used in our reports.
+                  </span>
+                </p>
+              </div>
+              <p class="mb-0">
+                <span>
+                  Arjun’s team ensures that every recommendation is supported by real transaction data,
+                  not just marketing pitches or brochure claims.
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="leader-card">
+              <div>
+                <h3 class="mb-1">Leena Kapoor</h3>
+                <h6 class="leader-role mb-1">Client Experience Lead</h6>
+                <p class="leader-tagline mb-2">
+                  <span>
+                    Designs end-to-end client journeys, from the first enquiry to post-possession
+                    follow-ups and annual portfolio reviews.
+                  </span>
+                </p>
+              </div>
+              <p class="mb-0">
+                <span>
+                  Leena works closely with advisors to ensure every interaction feels respectful,
+                  transparent and free from unnecessary pressure.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Opening hours</h4>
+            <p class="footer-text">Mon – Fri: 08:00AM – 08:00PM</p>
+            <p class="footer-text">Sat – Sun: 09:00AM – 06:00PM</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h5 class="mb-2">Find us</h5>
+            <p class="footer-text">881 Tanglewood Ave,</p>
+            <p class="footer-text">Cambridge, MA 02139</p>
+            <p class="footer-text">+1 (617) 234-8072</p>
+            <p class="footer-text">sales@realestate.com</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h6 class="mb-2">Property types</h6>
+            <ul>
+              <li class="footer-text">Apartments</li>
+              <li class="footer-text">Independent houses</li>
+              <li class="footer-text">Luxury villas</li>
+              <li class="footer-text">Commercial spaces</li>
+            </ul>
+          </div>
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Newsletter</h4>
+            <p class="footer-text mb-2">
+              Get new launches, price trends and expert real-estate updates.
+            </p>
+            <div class="subscribe-box">
+              <input type="email" class="subscribe-input" placeholder="Your email">
+              <button class="subscribe-btn">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© Real Estate 2025. All rights reserved.</span>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dark mode script (updated to support multiple toggle buttons/icons) -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
+      const toggleIcons = function() { return document.querySelectorAll('.theme-toggle-icon'); };
+      const STORAGE_KEY = 'propIQ-theme'; // kept the same for backward compatibility
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+
+        // update all icons
+        const icons = toggleIcons();
+        icons.forEach(icon => {
+          if (theme === 'dark') {
+            icon.classList.remove('bi-moon');
+            icon.classList.add('bi-sun');
+          } else {
+            icon.classList.remove('bi-sun');
+            icon.classList.add('bi-moon');
+          }
+        });
+      }
+
+      // initialize theme from localStorage (fallback to system preference if not set)
+      const savedTheme = localStorage.getItem(STORAGE_KEY);
+      if (savedTheme) {
+        setTheme(savedTheme);
+      } else {
+        // fallback to prefers-color-scheme
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark ? 'dark' : 'light');
+      }
+
+      // attach click handlers to all theme toggle buttons
+      toggleButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          localStorage.setItem(STORAGE_KEY, next);
+        });
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

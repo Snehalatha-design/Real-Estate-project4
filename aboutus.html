@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real Estate - About us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#12535F;
+      --accent:#9653DA;
+      --white:#FFFFFF;
+      --shadow-soft:0 8px 24px rgba(18,83,95,0.16);
+      --radius-card:10px;
+      --section-gap:50px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Calibri,serif;
+      font-size:14px;
+      color:var(--primary);
+      background-color:var(--white);
+      line-height:1.5;
+      transition:background-color .3s ease,color .3s ease;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    ul{
+      list-style:none;
+      padding-left:0;
+      margin-bottom:0;
+    }
+
+    .container{
+      max-width:1180px;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      margin:auto;
+      background-image:url("Images/transparent-logo-1.png");
+      background-repeat:no-repeat;
+      background-position:center;
+      background-size:570px auto;
+      opacity:.06;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    h1,h2,h3,h4,h5,h6{
+      font-weight:bold;
+      color:var(--primary);
+      transition:color .3s ease;
+    }
+
+    h1{font-size:41px;}
+    h2{font-size:31px;}
+    h3{font-size:21px;}
+    h4,h5,h6{font-size:18px;}
+
+    p,span,li{
+      font-size:14px;
+      transition:color .3s ease;
+    }
+
+    /* Fade-up animation */
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(24px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    .animate-up{
+      opacity:0;
+      transform:translateY(24px);
+      will-change:transform,opacity;
+    }
+
+    .animate-up.in-view{
+      animation:fadeUp .7s ease-out forwards;
+    }
+
+    .navbar{
+      background-color:var(--primary);
+      box-shadow:0 2px 8px rgba(18,83,95,.2);
+      transition:background-color .3s ease,box-shadow .3s ease;
+    }
+
+    .navbar-brand{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:18px;
+      color:var(--white);
+    }
+
+    .logo-icon{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      border:2px solid var(--white);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background-color:transparent;
+      overflow:hidden;
+    }
+
+    .logo-icon img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .navbar-nav{
+      gap:20px;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .navbar-nav .nav-link{
+      position:relative;
+      color:var(--white);
+      text-transform:capitalize;
+      padding-bottom:4px;
+      white-space:nowrap;
+      font-size:14px;
+    }
+
+    .navbar-nav .nav-link::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:0;
+      height:2px;
+      background-color:var(--accent);
+      transition:width .25s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after{
+      width:100%;
+    }
+
+    .navbar-actions,
+    .navbar-actions-mobile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      white-space:nowrap;
+    }
+
+    .nav-icon-text{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      color:var(--white);
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .25s ease,color .25s ease;
+    }
+
+    .nav-icon-text i{
+      font-size:14px;
+    }
+
+    .nav-icon-text:hover{
+      color:var(--accent);
+      transform:translateY(-1px);
+    }
+
+    @media(max-width:991.98px){
+      .navbar-actions{display:none!important;}
+    }
+
+    @media(min-width:992px){
+      .navbar-actions{display:flex!important;margin-left:auto;}
+      .navbar-actions-mobile{display:none!important;}
+    }
+
+    .theme-toggle-btn{
+      border:none;
+      background:transparent;
+      color:var(--white);
+      margin-left:6px;
+      font-size:18px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:4px 6px;
+      cursor:pointer;
+      transition:color .25s ease,transform .25s ease;
+    }
+
+    .theme-toggle-btn:focus{
+      outline:none;
+      box-shadow:none;
+    }
+
+    .theme-toggle-btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .page-wrapper{
+      padding-top:20px;
+      padding-bottom:50px;
+    }
+
+    .section-block{
+      margin-top:var(--section-gap);
+    }
+
+    .section-block:first-of-type{
+      margin-top:0;
+    }
+
+    .cta-btns{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:7px 20px;
+      font-size:14px;
+      border-radius:999px;
+      border:none;
+      background-color:var(--accent);
+      color:var(--white);
+      transition:background-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+    }
+
+    .cta-btns i{
+      margin-left:6px;
+      font-size:14px;
+    }
+
+    .cta-btns.agent-photo{
+      background-color:var(--primary);
+      color:var(--accent);
+      transform:translateY(-1px);
+      box-shadow:0 8px 20px rgba(18,83,95,.25);
+    }
+
+    .hero-main-card{
+      background-color:var(--white);
+      border-radius:0 0 var(--radius-card) var(--radius-card);
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+      transition:transform .35s ease,box-shadow .35s ease;
+    }
+
+    .hero-main-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 14px 32px rgba(18,83,95,.35);
+    }
+
+    .hero-image-wrapper{
+      position:relative;
+    }
+
+    .hero-image-wrapper img{
+      width:100%;
+      height:270px;
+      object-fit:cover;
+      transition:transform .6s ease;
+    }
+
+    .hero-main-card:hover .hero-image-wrapper img{
+      transform:scale(1.03);
+    }
+
+    .hero-overlay{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      padding:18px 20px;
+      background:linear-gradient(to top,rgba(18,83,95,.9),rgba(18,83,95,0));
+      color:#ffffff;
+    }
+
+    .hero-overlay h1{
+      color:#ffffff;
+      margin-bottom:4px;
+    }
+
+    .hero-play-btn{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      border:2px solid var(--white);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background-color:rgba(18,83,95,.45);
+      transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;
+    }
+
+    .hero-play-btn i{
+      color:var(--white);
+      font-size:18px;
+    }
+
+    .hero-play-btn:hover{
+      transform:translate(-50%,-50%) scale(1.05);
+      box-shadow:0 12px 26px rgba(18,83,95,.5);
+      background-color:rgba(18,83,95,.7);
+    }
+
+    .stats-card{
+      margin-top:12px;
+      background-color:var(--white);
+      border-radius:var(--radius-card);
+      box-shadow:var(--shadow-soft);
+      padding:10px 18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:space-between;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+
+    .stats-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 28px rgba(18,83,95,.25);
+    }
+
+    .stats-item{
+      flex:1 1 110px;
+      text-align:center;
+    }
+
+    .stats-number{
+      font-size:21px;
+      font-weight:bold;
+      display:block;
+      color: var(--accent);
+    }
+
+    .stats-label{
+      display:block;
+    }
+
+    .success-intro{
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    .success-row{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .success-card{
+      background-color:var(--primary);
+      border-radius:var(--radius-card);
+      padding:18px 16px 20px;
+      color:var(--white);
+      box-shadow:var(--shadow-soft);
+      text-align:left;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+
+    .success-card h3{
+      color:var(--white);
+      margin-bottom:8px;
+    }
+
+    .success-card ul{
+      margin-bottom:12px;
+    }
+
+    .success-card li{
+      margin-bottom:4px;
+    }
+
+    .success-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 30px rgba(18,83,95,.4);
+    }
+
+    .success-card .cta-btns{
+      background-color:var(--accent);
+      color:var(--white);
+    }
+
+    .success-card .cta-btns:hover{
+      background-color:var(--white);
+      color:var(--accent);
+    }
+
+    @media(max-width:768px){
+      .success-row{
+        grid-template-columns:1fr;
+      }
+    }
+
+    .feature-banner{
+      border-radius:var(--radius-card);
+      overflow:hidden;
+      position:relative;
+      box-shadow:var(--shadow-soft);
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+
+    .feature-banner img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      transition:transform .5s ease;
+    }
+
+    .feature-banner:hover img{
+      transform:scale(1.03);
+    }
+
+    .feature-banner-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg,rgba(18,83,95,.9),rgba(18,83,95,.15));
+      display:flex;
+      align-items:center;
+      padding:20px 24px;
+    }
+
+    .feature-banner-text{
+      max-width:420px;
+      color:#ffffff;
+    }
+
+    .feature-banner-text h2{
+      color:#ffffff;
+      margin-bottom:6px;
+    }
+
+    .feature-banner-text p{
+      margin-bottom:10px;
+    }
+
+    .feature-banner:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 34px rgba(18,83,95,.35);
+    }
+
+    .feature-banner-text .cta-btns{
+      background-color:var(--white);
+      color:var(--accent);
+    }
+
+    .feature-banner-text .cta-btns:hover{
+      background-color:var(--accent);
+      color:var(--white);
+    }
+
+    .agents-header{
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .agents-header p{
+      margin-top:8px;
+    }
+
+    .agents-row{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+
+    @media(max-width:992px){
+      .agents-row{
+        grid-template-columns:1fr;
+      }
+    }
+
+    .agent-card{
+      background-color:var(--white);
+      border-radius:18px;
+      box-shadow:var(--shadow-soft);
+      padding:16px 18px;
+      transition:transform .25s ease,box-shadow .25s ease;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+    }
+
+    .agent-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 30px rgba(18,83,95,.3);
+    }
+
+    .agent-photo{
+      width:96px;
+      height:96px;
+      border-radius:14px;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+
+    .agent-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .3s ease;
+    }
+
+    .agent-card:hover .agent-photo img{
+      transform:scale(1.05);
+    }
+
+    .agent-main{
+      flex:1 1 auto;
+    }
+
+    .agent-name{
+      margin-bottom:2px;
+    }
+
+    .agent-role{
+      margin-bottom:8px;
+      color:rgba(18,83,95,.75);
+    }
+
+    .agent-table{
+      border-top:1px solid rgba(18,83,95,.16);
+      border-bottom:1px solid rgba(18,83,95,.16);
+      padding:6px 0;
+      margin-bottom:8px;
+    }
+
+    .agent-row{
+      display:flex;
+      justify-content:space-between;
+      padding:3px 0;
+    }
+
+    .agent-row span:first-child{
+      font-weight:bold;
+    }
+
+    .agent-social{
+      display:flex;
+      gap:8px;
+      margin-top:6px;
+    }
+
+    .agent-social a{
+      width:26px;
+      height:26px;
+      border-radius:999px;
+      border:1px solid rgba(18,83,95,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:13px;
+      transition:background-color .25s ease,color .25s ease,transform .25s ease,border-color .25s ease;
+      /* color:var(--primary); */
+    }
+
+    .agent-social a:hover{
+      background-color:var(--accent);
+      color:var(--white);
+      border-color:var(--accent);
+      transform:translateY(-1px);
+    }
+
+    .personal-layout{
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:22px;
+      align-items:center;
+    }
+
+    .personal-card{
+      background-color:var(--white);
+      border-radius:var(--radius-card);
+      box-shadow:var(--shadow-soft);
+      padding:18px 18px 20px;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+
+    .personal-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 30px rgba(18,83,95,.3);
+    }
+
+    .personal-image-box{
+      border-radius:var(--radius-card);
+      overflow:hidden;
+      height:220px;
+    }
+
+    .personal-image-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .3s ease;
+    }
+
+    .personal-image-box:hover img{
+      transform:scale(1.03);
+    }
+
+    @media(max-width:768px){
+      .personal-layout{
+        grid-template-columns:1fr;
+      }
+      .feature-banner img{
+        height:220px;
+      }
+    }
+
+    /* BLOG SECTION – RESPONSIVE GRID */
+    .blog-row{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .blog-card{
+      background-color:var(--white);
+      border-radius:var(--radius-card);
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+
+    .blog-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 30px rgba(18,83,95,.3);
+    }
+
+    .blog-image{
+      height:170px;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+
+    .blog-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .3s ease;
+    }
+
+    .blog-card:hover .blog-image img{
+      transform:scale(1.03);
+    }
+
+    .blog-body{
+      padding:12px 14px 16px;
+      display:flex;
+      flex-direction:column;
+      flex:1 1 auto;
+    }
+
+    .blog-meta{
+      margin-bottom:4px;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      font-size:12px;
+      opacity:.8;
+    }
+
+    .blog-title{
+      margin-bottom:4px;
+    }
+
+    .blog-body p{
+      margin-bottom:6px;
+    }
+
+    .blog-link{
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      margin-top:auto;
+      transition:color .25s ease;
+    }
+
+    .blog-link i{
+      margin-left:4px;
+      font-size:12px;
+      transition:transform .25s ease;
+    }
+
+    .blog-link:hover{
+      color:var(--accent);
+    }
+
+    .blog-link:hover i{
+      transform:translateX(3px);
+    }
+
+    @media(max-width:576px){
+      .blog-image{
+        height:190px;
+      }
+    }
+
+    footer{
+      background-color:var(--primary);
+      color:var(--white);
+      transition:background-color .3s ease;
+    }
+
+    footer h4,footer h5,footer h6{
+      color:var(--white);
+    }
+
+    .footer-top{
+      padding-top:var(--section-gap);
+      padding-bottom:var(--section-gap);
+      border-top:1px solid rgba(255,255,255,.15);
+      border-bottom:1px solid rgba(255,255,255,.15);
+    }
+
+    .footer-text{
+      color:rgba(255,255,255,.9);
+      margin-bottom:.25rem;
+      text-align:center;
+    }
+
+    .subscribe-box{
+      display:flex;
+      background-color:var(--white);
+      border-radius:7px;
+      padding:5px 6px;
+      gap:6px;
+    }
+
+    .subscribe-input{
+      border:none;
+      flex:1;
+      font-size:14px;
+      outline:none;
+      color:var(--primary);
+    }
+
+    .subscribe-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 0.4rem 0.9rem;
+      font-size: 14px;
+      background-color: var(--accent);
+      color: var(--white);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .subscribe-btn:hover {
+      background-color: var(--white);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .footer-bottom{
+      padding:.8rem 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .footer-bottom span{
+      text-align:center;
+      color:rgba(255,255,255,.9);
+    }
+
+    .footer-social{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .footer-social i{
+      font-size:14px;
+      border-radius:50px;
+      background-color:var(--white);
+      padding:5px;
+      color:var(--primary);
+      cursor:pointer;
+      transition:transform .25s ease,color .25s ease,box-shadow .25s ease;
+    }
+
+    .footer-social i:hover{
+      transform:translateY(-2px);
+      color:var(--accent);
+      box-shadow:0 8px 18px rgba(18,83,95,.35);
+    }
+
+    @media(max-width:640px){
+      .footer-bottom{
+        flex-direction:column;
+        align-items:center;
+      }
+    }
+
+    /* Dark theme */
+    html[data-theme="dark"] body{
+      background-color:#000000;
+      color:#ffffff;
+    }
+
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] h5,
+    html[data-theme="dark"] h6{
+      color:#ffffff;
+    }
+
+    html[data-theme="dark"] p,
+    html[data-theme="dark"] span,
+    html[data-theme="dark"] li{
+      color:rgba(255,255,255,.9);
+    }
+    html[data-theme="dark"] .cta-btns span{
+      color:var(--primary);
+    }
+  
+
+    html[data-theme="dark"] .navbar{
+      background-color:#000000;
+      box-shadow:0 2px 12px rgba(0,0,0,.7);
+    }
+
+    html[data-theme="dark"] .navbar-nav .nav-link,
+    html[data-theme="dark"] .nav-icon-text,
+    html[data-theme="dark"] .theme-toggle-btn{
+      color:#ffffff;
+    }
+
+    html[data-theme="dark"] .hero-main-card,
+    html[data-theme="dark"] .stats-card,
+    html[data-theme="dark"] .success-card,
+    html[data-theme="dark"] .agent-card,
+    html[data-theme="dark"] .personal-card,
+    html[data-theme="dark"] .blog-card,
+    html[data-theme="dark"] .feature-banner{
+      background-color:#000000;
+      box-shadow:0 2px 14px rgba(0,0,0,.9);
+    }
+
+    html[data-theme="dark"] .feature-banner img,
+    html[data-theme="dark"] .personal-image-box img,
+    html[data-theme="dark"] .blog-image img,
+    html[data-theme="dark"] .agent-photo img{
+      filter:brightness(.95);
+    }
+
+    html[data-theme="dark"] .success-card{
+      background-color:#000000;
+    }
+  
+
+    html[data-theme="dark"] footer{
+      background-color:#000000;
+    }
+
+    html[data-theme="dark"] .footer-text{
+      color:rgba(255,255,255,.9);
+    }
+    html[data-theme="dark"] .view-feature{
+      color:var(--primary);
+    }
+
+    html[data-theme="dark"] .subscribe-box{
+      background-color:#000000;
+      border:1px solid rgba(255,255,255,.4);
+    }
+
+    html[data-theme="dark"] .subscribe-input{
+      background-color:transparent;
+      color:#ffffff;
+    }
+
+    html[data-theme="dark"] .footer-social i{
+      background-color:#000000;
+      color:#ffffff;
+      border:1px solid rgba(255,255,255,.4);
+    }
+
+    html[data-theme="dark"] body::before{
+      opacity:.03;
+    }
+      .bi-caret-down-fill::before {
+      content: "\f229";
+      margin-top: 7px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="logo-icon">
+          <img src="images/colored-logo[1].png" alt="Real Estate Logo">
+        </span>
+        <span>Real Estate</span>
+      </a>
+
+      <div class="d-flex align-items-center ms-auto d-lg-none">
+        <div class="navbar-actions-mobile">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <span>Login</span>
+          </span>
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        </div>
+
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home1</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Home2.html">Home2</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="service.html">Service</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link " href="servicedetails.html">Service Details</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog/Details</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="aboutus.html">About us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+            <li class="nav-item dropdown pricing-dropdown">
+            <a class="nav-link d-flex justify-content-between align-items-center" href="#" id="pricingDropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span>Pricing</span>
+              <i class="bi bi-caret-down-fill dropdown-arrow"></i>
+            </a>
+
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pricing.html">Pricing Page</a></li>
+              <li><a class="dropdown-item" href="errorpage.html">Maintenance Page</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="navbar-actions">
+          <span class="nav-icon-text">
+            <i class="fa-regular fa-circle-user"></i>
+            <a href="login.html"> <span>Login</span></a>
+          </span>
+          
+          <button class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+            <i class="bi bi-moon theme-toggle-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="container">
+
+      <section class="section-block animate-up">
+        <div class="hero-main-card">
+          <div class="hero-image-wrapper">
+            <img src="https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Modern residential property exterior">
+            <button class="hero-play-btn" type="button" aria-label="Watch property tour">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <div class="hero-overlay">
+              <h1>Find a home that fits the way you live</h1>
+              <p class="mb-0">
+                <span>Explore verified apartments, villas and commercial spaces selected by local experts.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-card animate-up">
+          <div class="stats-item">
+            <span class="stats-number">1250</span>
+            <span class="stats-label">Properties sold</span>
+          </div>
+          <div class="stats-item">
+            <span class="stats-number">320</span>
+            <span class="stats-label">Apartments listed</span>
+          </div>
+          <div class="stats-item">
+            <span class="stats-number">125</span>
+            <span class="stats-label">Happy landlords</span>
+          </div>
+          <div class="stats-item">
+            <span class="stats-number">120</span>
+            <span class="stats-label">New views daily</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block animate-up">
+        <div class="success-intro">
+          <h2>Our clients’ success is our success</h2>
+          <p class="mt-2 mb-0">
+            <span>We partner with you from the first search to the final signature.</span>
+          </p>
+        </div>
+
+        <div class="success-row">
+          <div class="success-card animate-up">
+            <h3>Buyer advisory</h3>
+            <ul>
+              <li><span>Shortlisted homes based on your priorities.</span></li>
+              <li><span>Neighbourhood and project comparison.</span></li>
+              <li><span>Clear, data-backed price guidance.</span></li>
+            </ul>
+            <button class="cta-btns" type="button">
+              <span>For home buyers</span><i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="success-card animate-up">
+            <h3>Seller & landlord support</h3>
+            <ul>
+              <li><span>Professional listing presentation.</span></li>
+              <li><span>Qualified buyer and tenant leads.</span></li>
+              <li><span>Guided negotiations and paperwork.</span></li>
+            </ul>
+            <button class="cta-btns" type="button">
+              <span>For owners</span><i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="success-card animate-up">
+            <h3>Investment consulting</h3>
+            <ul>
+              <li><span>Portfolio planning and risk analysis.</span></li>
+              <li><span>Rental and appreciation projections.</span></li>
+              <li><span>Support across multiple cities.</span></li>
+            </ul>
+            <button class="cta-btns" type="button">
+              <span>For investors</span><i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block animate-up">
+        <div class="feature-banner">
+          <img src="https://images.pexels.com/photos/32870/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200"
+               alt="Featured premium property">
+          <div class="feature-banner-overlay">
+            <div class="feature-banner-text">
+              <h2>Discover your featured property</h2>
+              <p>
+                <span>Step into curated collections of handpicked homes that blend design, connectivity and everyday comfort.</span>
+              </p>
+              <button class="cta-btns" type="button">
+                <span>View featured homes</span><i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block animate-up">
+        <div class="agents-header">
+          <h2>Our professional agents</h2>
+          <p class="mt-2 mb-0">
+            <span>Leo morbi faucibus mattis pharetra tellus velit ultricies duis rhoncus.</span>
+          </p>
+        </div>
+
+        <div class="agents-row">
+          <div class="agent-card animate-up">
+            <div class="agent-photo">
+              <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Real estate agent">
+            </div>
+            <div class="agent-main">
+              <h3 class="agent-name">Terrell Norman</h3>
+              <p class="agent-role"><span>Real estate agent</span></p>
+              <div class="agent-table">
+                <div class="agent-row">
+                  <span>Office</span>
+                  <span>(358) 707-4989</span>
+                </div>
+                <div class="agent-row">
+                  <span>Mobile</span>
+                  <span>(822) 622-2842</span>
+                </div>
+                <div class="agent-row">
+                  <span>Email</span>
+                  <span>shrapnull@yahoo.ca</span>
+                </div>
+              </div>
+              <div class="agent-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-card animate-up">
+            <div class="agent-photo">
+              <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Real estate agent">
+            </div>
+            <div class="agent-main">
+              <h3 class="agent-name">Terrell Norman</h3>
+              <p class="agent-role"><span>Real estate agent</span></p>
+              <div class="agent-table">
+                <div class="agent-row">
+                  <span>Office</span>
+                  <span>(358) 707-4989</span>
+                </div>
+                <div class="agent-row">
+                  <span>Mobile</span>
+                  <span>(822) 622-2842</span>
+                </div>
+                <div class="agent-row">
+                  <span>Email</span>
+                  <span>shrapnull@yahoo.ca</span>
+                </div>
+              </div>
+              <div class="agent-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-card animate-up">
+            <div class="agent-photo">
+              <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Real estate agent">
+            </div>
+            <div class="agent-main">
+              <h3 class="agent-name">Terrell Norman</h3>
+              <p class="agent-role"><span>Real estate agent</span></p>
+              <div class="agent-table">
+                <div class="agent-row">
+                  <span>Office</span>
+                  <span>(358) 707-4989</span>
+                </div>
+                <div class="agent-row">
+                  <span>Mobile</span>
+                  <span>(822) 622-2842</span>
+                </div>
+                <div class="agent-row">
+                  <span>Email</span>
+                  <span>shrapnull@yahoo.ca</span>
+                </div>
+              </div>
+              <div class="agent-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-card animate-up">
+            <div class="agent-photo">
+              <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Real estate agent">
+            </div>
+            <div class="agent-main">
+              <h3 class="agent-name">Terrell Norman</h3>
+              <p class="agent-role"><span>Real estate agent</span></p>
+              <div class="agent-table">
+                <div class="agent-row">
+                  <span>Office</span>
+                  <span>(358) 707-4989</span>
+                </div>
+                <div class="agent-row">
+                  <span>Mobile</span>
+                  <span>(822) 622-2842</span>
+                </div>
+                <div class="agent-row">
+                  <span>Email</span>
+                  <span>shrapnull@yahoo.ca</span>
+                </div>
+              </div>
+              <div class="agent-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block animate-up">
+        <div class="personal-layout">
+          <div class="personal-card">
+            <h2>Real estate, personalized for you</h2>
+            <p class="mt-2">
+              <span>Tell us how you live, commute and work. We translate those details into a curated shortlist of properties that feel right from the very first visit.</span>
+            </p>
+            <p class="mb-3">
+              <span>Our team stays with you beyond site tours — coordinating banks, builders and documentation until the keys are in your hand.</span>
+            </p>
+            <button class="cta-btns" type="button">
+              <span>Talk to an expert</span></i>
+            </button>
+          </div>
+          <div class="personal-image-box">
+            <img src="https://images.pexels.com/photos/8293773/pexels-photo-8293773.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Family discussing new home">
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG NEWS SECTION -->
+      <section class="section-block animate-up">
+        <h2 class="mb-3">Blog news</h2>
+        <div class="blog-row">
+          <div class="blog-card animate-up">
+            <div class="blog-image">
+              <img src="https://images.pexels.com/photos/3637729/pexels-photo-3637729.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Interior of modern living room">
+            </div>
+            <div class="blog-body">
+              <p class="blog-meta mb-1"><span>Market insights</span></p>
+              <h3 class="blog-title mb-1">How to spot long-term value in a new project</h3>
+              <p class="mb-1">
+                <span>Understand construction quality, connectivity and community planning before you book.</span>
+              </p>
+              <a href="#" class="blog-link">
+                <span>Read more</span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="blog-card animate-up">
+            <div class="blog-image">
+              <img src="https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Kitchen and dining area of new home">
+            </div>
+            <div class="blog-body">
+              <p class="blog-meta mb-1"><span>Home buying tips</span></p>
+              <h3 class="blog-title mb-1">Five checkpoints before signing your agreement</h3>
+              <p class="mb-1">
+                <span>From title verification to payment schedules, stay prepared at every step.</span>
+              </p>
+              <a href="#" class="blog-link">
+                <span>Read more</span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="blog-card animate-up">
+            <div class="blog-image">
+              <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="Modern white villa exterior">
+            </div>
+            <div class="blog-body">
+              <p class="blog-meta mb-1"><span>Neighbourhood stories</span></p>
+              <h3 class="blog-title mb-1">What makes a community truly liveable?</h3>
+              <p class="mb-1">
+                <span>Look beyond amenities to schools, healthcare and everyday conveniences.</span>
+              </p>
+              <a href="#" class="blog-link">
+                <span>Read more</span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Opening hours</h4>
+            <p class="footer-text">Mon – Fri: 08:00AM – 08:00PM</p>
+            <p class="footer-text">Sat – Sun: 09:00AM – 06:00PM</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h5 class="mb-2">Find us</h5>
+            <p class="footer-text">881 Tanglewood Ave,</p>
+            <p class="footer-text">Cambridge, MA 02139</p>
+            <p class="footer-text">+1 (617) 234-8072</p>
+            <p class="footer-text">sales@realestate.com</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h6 class="mb-2">Property types</h6>
+            <p class="footer-text">Apartments</p>
+            <p class="footer-text">Independent houses</p>
+            <p class="footer-text">Luxury villas</p>
+            <p class="footer-text">Commercial spaces</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <h4 class="mb-2">Newsletter</h4>
+            <p class="footer-text mb-2">
+              Get new launches, price trends and expert real-estate updates.
+            </p>
+            <div class="subscribe-box">
+              <input type="email" class="subscribe-input" placeholder="Your email">
+              <button class="subscribe-btn">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© Real Estate 2025. All rights reserved.</span>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Theme toggle
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
+      const toggleIcons = document.querySelectorAll('.theme-toggle-icon');
+
+      function updateIcons(theme) {
+        toggleIcons.forEach(icon => {
+          if (theme === 'dark') {
+            icon.classList.remove('bi-moon');
+            icon.classList.add('bi-sun');
+          } else {
+            icon.classList.remove('bi-sun');
+            icon.classList.add('bi-moon');
+          }
+        });
+      }
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        updateIcons(theme);
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      toggleButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      });
+    })();
+
+    // Scroll-in animation for .animate-up elements
+    (function () {
+      const animatedEls = document.querySelectorAll('.animate-up');
+      if (!('IntersectionObserver' in window)) {
+        animatedEls.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.18
+      });
+
+      animatedEls.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
